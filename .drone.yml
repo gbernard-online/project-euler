@@ -10,9 +10,9 @@ steps:
       - useradd --create-home user
       - '[ "$CI_REPO_REMOTE" ] && chown --recursive user: .'
       - su user -c 'julia --version'
-      - su user -c "julia --project=. --eval='using Pkg; Pkg.instantiate()'"
+      - su user -c "julia --eval='using Pkg; Pkg.instantiate()' --project=."
       - su user -c 'julia --project=. euler.jl'
-      - su user -c "julia --project=. --eval='using Pkg; Pkg.test()'"
+      - su user -c "julia --eval='using Pkg; Pkg.test()' --project=."
       - su user -c "julia --eval='import Pkg; Pkg.add(\"JuliaFormatter\")'"
       - su user -c 'julia --module=JuliaFormatter --check --verbose euler.jl src/ test/'
       - su user -c 'make clean'
@@ -24,9 +24,9 @@ steps:
       - useradd --create-home user
       - '[ "$CI_REPO_REMOTE" ] && chown --recursive user: .'
       - su user -c 'julia --version'
-      - su user -c "julia --project=. --eval='using Pkg; Pkg.instantiate()'"
+      - su user -c "julia --eval='using Pkg; Pkg.instantiate()' --project=."
       - su user -c 'julia --project=. euler.jl'
-      - su user -c "julia --project=. --eval='using Pkg; Pkg.test()'"
+      - su user -c "julia --eval='using Pkg; Pkg.test()' --project=."
       - su user -c "julia --eval='import Pkg; Pkg.add(\"JuliaFormatter\")'"
       - su user -c 'julia --module=JuliaFormatter --check --verbose euler.jl src/ test/'
       - su user -c 'make clean'
