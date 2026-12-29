@@ -19,7 +19,7 @@ using Main: Problem
   #
   @time @test Problem.solution(90) == (Int, 90, 44)
   #
-  @time @test Problem.solution() == (Int, 4000000, 4613732)
+  @time @test Problem.solution() == (Int, 4_000_000, 4_613_732)
 end
 
 end
