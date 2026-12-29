@@ -1,0 +1,15 @@
+.gitignore
+.editorconfig
+.JuliaFormatter.toml
+Project.toml
+euler.jl
+src/1/problem.jl
+src/2/problem.jl
+test/1/test_problem.jl
+test/2/test_problem.jl
+test/runtests.jl
+.drone.env
+.drone.yml
+euler.webp
+.files.txt
+README.md
