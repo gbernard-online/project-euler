@@ -5,7 +5,7 @@ export solution
 
 using Main: LargeSigned
 
-function solution(value::LargeSigned = 4000000)
+function solution(value::LargeSigned = 4_000_000)
   @debug "value::$(typeof(value))=$value"
   value > 0 || throw(ArgumentError("value should be strictly positive"))
   #
