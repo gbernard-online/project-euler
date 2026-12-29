@@ -5,20 +5,28 @@ steps:
   - name: test-amd64
     image: amd64/julia:1.13.5-trixie
     commands:
-      - julia --version
-      - julia --project=. --eval='using Pkg; Pkg.instantiate()'
-      - julia euler.jl
-      - julia --project=. --eval='using Pkg; Pkg.test()'
-      - julia --eval='import Pkg; Pkg.add("JuliaFormatter")'
-      - julia --module=JuliaFormatter --check --verbose euler.jl src/ test/
-      - rm --verbose Manifest.toml
+      - apt-get update
+      - DEBCONF_NOWARNINGS=yes apt-get --no-install-recommends --option=Dpkg::Use-Pty=0 install make
+      - useradd --create-home user
+      - '[ "$CI_REPO_REMOTE" ] && chown --recursive user: .'
+      - su user -c 'julia --version'
+      - su user -c "julia --project=. --eval='using Pkg; Pkg.instantiate()'"
+      - su user -c 'julia euler.jl'
+      - su user -c "julia --project=. --eval='using Pkg; Pkg.test()'"
+      - su user -c "julia --eval='import Pkg; Pkg.add(\"JuliaFormatter\")'"
+      - su user -c 'julia --module=JuliaFormatter --check --verbose euler.jl src/ test/'
+      - su user -c 'make clean'
   - name: test-i386
     image: i386/julia:1.13.5-trixie
     commands:
-      - julia --version
-      - julia --project=. --eval='using Pkg; Pkg.instantiate()'
-      - julia euler.jl
-      - julia --project=. --eval='using Pkg; Pkg.test()'
-      - julia --eval='import Pkg; Pkg.add("JuliaFormatter")'
-      - julia --module=JuliaFormatter --check --verbose euler.jl src/ test/
-      - rm --verbose Manifest.toml
+      - apt-get update
+      - DEBCONF_NOWARNINGS=yes apt-get --no-install-recommends --option=Dpkg::Use-Pty=0 install make
+      - useradd --create-home user
+      - '[ "$CI_REPO_REMOTE" ] && chown --recursive user: .'
+      - su user -c 'julia --version'
+      - su user -c "julia --project=. --eval='using Pkg; Pkg.instantiate()'"
+      - su user -c 'julia euler.jl'
+      - su user -c "julia --project=. --eval='using Pkg; Pkg.test()'"
+      - su user -c "julia --eval='import Pkg; Pkg.add(\"JuliaFormatter\")'"
+      - su user -c 'julia --module=JuliaFormatter --check --verbose euler.jl src/ test/'
+      - su user -c 'make clean'
