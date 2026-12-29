@@ -6,7 +6,7 @@
 ### usage
 
 ```bash
-$ julia --project=. --eval='using Pkg; Pkg.instantiate()'
+$ julia --eval='using Pkg; Pkg.instantiate()' --project=.
 |...|
 
 $ julia --project=. euler.jl
@@ -19,7 +19,7 @@ https://projecteuler.net/problem=2
 (Int64, 4000000, 4613732)
 |...|
 
-$ julia --project=. --eval='using Pkg; Pkg.test()'
+$ julia --eval='using Pkg; Pkg.test()' --project=.
 |...|
      Testing Running tests...
 project-euler@0.0.1
