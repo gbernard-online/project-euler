@@ -9,7 +9,7 @@ const LargeSigned = Int === Int64 ? Union{Int64,Int128,BigInt} : Union{Int32,Int
 
 #----------------------------------------------------------------------------------------------------------------------#
 
-const PROBLEM_COUNTER = 2
+const PROBLEM_COUNTER = 3
 @debug "PROBLEM_COUNTER::$(typeof(PROBLEM_COUNTER))=$PROBLEM_COUNTER"
 @assert isa(PROBLEM_COUNTER, Integer) "PROBLEM_COUNTER should be an integer"
 @assert PROBLEM_COUNTER >= 0 "PROBLEM_COUNTER should be positive"
