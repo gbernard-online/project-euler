@@ -1,0 +1,24 @@
+kind: pipeline
+type: docker
+
+steps:
+  - name: test-amd64
+    image: amd64/julia:1.13.5-trixie
+    commands:
+      - julia --version
+      - julia --project=. --eval='using Pkg; Pkg.instantiate()'
+      - julia euler.jl
+      - julia --project=. --eval='using Pkg; Pkg.test()'
+      - julia --eval='import Pkg; Pkg.add("JuliaFormatter")'
+      - julia --module=JuliaFormatter --check --verbose euler.jl src/ test/
+      - rm --verbose Manifest.toml
+  - name: test-i386
+    image: i386/julia:1.13.5-trixie
+    commands:
+      - julia --version
+      - julia --project=. --eval='using Pkg; Pkg.instantiate()'
+      - julia euler.jl
+      - julia --project=. --eval='using Pkg; Pkg.test()'
+      - julia --eval='import Pkg; Pkg.add("JuliaFormatter")'
+      - julia --module=JuliaFormatter --check --verbose euler.jl src/ test/
+      - rm --verbose Manifest.toml
