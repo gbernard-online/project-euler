@@ -1,0 +1,14 @@
+name = "project-euler"
+uuid = "03b97b41-3656-43ae-b8c7-d12c74af3815"
+version = "0.0.1"
+authors = ["ghislain.bernard@gmail.com"]
+
+[deps]
+Primes = "27ebfcd6-29c5-5fa9-bf4b-fb8fc14df3ae"
+TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[compat]
+Primes = "0.5.7"
+TOML = "1.0.3"
+Test = "1.11.0"
