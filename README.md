@@ -62,9 +62,6 @@ $ julia --eval='import Pkg; Pkg.add("JuliaFormatter")'
 
 $ julia --module=JuliaFormatter --check --verbose euler.jl src/ test/
 |...|
-
-$ rm --verbose Manifest.toml
-removed 'Manifest.toml'
 ```
 
 > MIT License  
