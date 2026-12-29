@@ -17,7 +17,7 @@ using Main: Problem
   @time @test Problem.solution(9) == (Int, 9, 14)
   @time @test Problem.solution(10) == (Int, 10, 23)
   #
-  @time @test Problem.solution() == (Int, 1000, 233168)
+  @time @test Problem.solution() == (Int, 1_000, 233_168)
 end
 
 end
