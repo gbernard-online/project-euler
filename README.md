@@ -9,7 +9,7 @@
 $ julia --project=. --eval='using Pkg; Pkg.instantiate()'
 |...|
 
-$ julia euler.jl
+$ julia --project=. euler.jl
 project-euler@0.0.1
 -
 https://projecteuler.net/problem=1
