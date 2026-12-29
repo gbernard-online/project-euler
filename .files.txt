@@ -6,8 +6,10 @@ Project.toml
 euler.jl
 src/1/problem.jl
 src/2/problem.jl
+src/3/problem.jl
 test/1/test_problem.jl
 test/2/test_problem.jl
+test/3/test_problem.jl
 test/runtests.jl
 Makefile
 .drone.yml
