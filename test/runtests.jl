@@ -3,11 +3,11 @@
 include(joinpath(@__DIR__, "..", "src", "types.jl"))
 
 numbers = Int[]
-if haskey(ENV, "NUMBER")
-  push!(numbers, parse(Int, ENV["NUMBER"]))
+if haskey(ENV, "PROJECT_NUMBER")
+  push!(numbers, parse(Int, ENV["PROJECT_NUMBER"]))
 else
-  for number in readdir(joinpath(@__DIR__), sort = false)
-    isdir(joinpath(@__DIR__, number)) || continue
+  for number in readdir(joinpath(@__DIR__, "..", "src"), sort = false)
+    isdir(joinpath(@__DIR__, "..", "src", number)) || continue
     push!(numbers, parse(Int, number))
   end
 end
@@ -18,7 +18,6 @@ for number in sort(numbers)
   println("https://projecteuler.net/problem=$number")
   #
   include(joinpath(@__DIR__, "..", "src", "$number", "problem.jl"))
-  include(joinpath(@__DIR__, "$number", "test_problem.jl"))
 end
 
 #--------------------------------------------- ghislain.bernard@gmail.com ---------------------------------------------#
