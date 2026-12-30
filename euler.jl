@@ -11,8 +11,8 @@ function (@main)(::Vector{String})
   println("$(project["name"])@$(project["version"])")
   #
   numbers = Int[]
-  if haskey(ENV, "NUMBER")
-    push!(numbers, parse(Int, ENV["NUMBER"]))
+  if haskey(ENV, "PROBLEM_NUMBER")
+    push!(numbers, parse(Int, ENV["PROBLEM_NUMBER"]))
   else
     for number in readdir(joinpath(@__DIR__, "src"), sort = false)
       isdir(joinpath(@__DIR__, "src", number)) || continue
