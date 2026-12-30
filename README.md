@@ -22,7 +22,6 @@ https://projecteuler.net/problem=2
 $ julia --eval='using Pkg; Pkg.test()' --project=.
 |...|
      Testing Running tests...
-project-euler@0.0.1
 -
 https://projecteuler.net/problem=1
   0.003507 seconds (5.39 k allocations: 276.016 KiB, 98.56% compilation time)
