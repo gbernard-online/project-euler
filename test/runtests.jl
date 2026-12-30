@@ -1,10 +1,8 @@
 #--------------------------------------------- ghislain.bernard@gmail.com ---------------------------------------------#
 
-include(joinpath(@__DIR__, "..", "src", "types.jl"))
-
 numbers = Int[]
-if haskey(ENV, "PROJECT_NUMBER")
-  push!(numbers, parse(Int, ENV["PROJECT_NUMBER"]))
+if haskey(ENV, "PROBLEM_NUMBER")
+  push!(numbers, parse(Int, ENV["PROBLEM_NUMBER"]))
 else
   for number in readdir(joinpath(@__DIR__, "..", "src"), sort = false)
     isdir(joinpath(@__DIR__, "..", "src", number)) || continue
