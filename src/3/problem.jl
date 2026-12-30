@@ -3,7 +3,8 @@
 module Problem
 export solution
 
-using Main: LargeSigned
+include(joinpath(@__DIR__, "..", "types.jl"))
+
 using Primes
 using Test
 
