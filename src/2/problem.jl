@@ -4,6 +4,7 @@ module Problem
 export solution
 
 using Main: LargeSigned
+using Test
 
 function solution(value::LargeSigned = 4_000_000)
   @debug "value::$(typeof(value))=$value"
@@ -22,6 +23,23 @@ function solution(value::LargeSigned = 4_000_000)
   end
   #
   typeof(result), value, result
+end
+
+@testset "test_solution" begin
+  @time @test solution(1) == (Int, 1, 0)
+  @time @test solution(2) == (Int, 2, 0)
+  @time @test solution(3) == (Int, 3, 2)
+  @time @test solution(4) == (Int, 4, 2)
+  @time @test solution(5) == (Int, 5, 2)
+  @time @test solution(6) == (Int, 6, 2)
+  @time @test solution(7) == (Int, 7, 2)
+  @time @test solution(8) == (Int, 8, 2)
+  @time @test solution(9) == (Int, 9, 10)
+  @time @test solution(10) == (Int, 10, 10)
+  #
+  @time @test solution(90) == (Int, 90, 44)
+  #
+  @time @test solution() == (Int, 4_000_000, 4_613_732)
 end
 
 end
