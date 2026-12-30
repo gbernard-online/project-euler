@@ -4,8 +4,6 @@ using TOML
 
 #----------------------------------------------------------------------------------------------------------------------#
 
-include(joinpath(@__DIR__, "src", "types.jl"))
-
 function (@main)(::Vector{String})
   project = TOML.parsefile(joinpath(@__DIR__, "Project.toml"))
   println("$(project["name"])@$(project["version"])")
